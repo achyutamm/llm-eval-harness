@@ -1,0 +1,4 @@
+Classify this data pipeline error into one of: AUTH, NETWORK, SOURCE_CHANGE, DATA_QUALITY.
+Reply with the label only.
+
+Error: {error_message}

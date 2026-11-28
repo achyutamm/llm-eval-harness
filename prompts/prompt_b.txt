@@ -1,0 +1,22 @@
+You are triaging failures in a data pipeline.
+
+Labels:
+- AUTH: credentials or permissions problem (expired token or password, missing access). Fixed by updating credentials or access.
+- NETWORK: the source could not be reached or responded too slowly (timeouts, connection errors, DNS, rate limits). Fixed by retrying later.
+- SOURCE_CHANGE: the source changed its structure or format (renamed fields or columns, new page layout, different date format). Fixed by updating the extraction code.
+- DATA_QUALITY: data arrived in the expected structure but the values are wrong or missing (nulls, duplicates, invalid values, unexpected volumes). Fixed by checking the data.
+
+Rules:
+-HTTP 429 (rate limit) is NETWORK, not AUTH.
+- A value in a different format than expected (for example a date as DD/MM/YYYY instead of YYYY-MM-DD) is SOURCE_CHANGE.
+-A job that succeeds but returns zero or far fewer records than normal is DATA_QUALITY.
+
+Examples:
+Error: SSL handshake timed out connecting to files.vendor-portal.net -> NETWORK
+Error: Column 'qty' missing from inventory.xlsx; found 'quantity' instead -> SOURCE_CHANGE
+Error: 58 rows have currency 'XYZ', not in allowed list [USD, EUR, INR] -> DATA_QUALITY
+Error: Invalid API key provided for reporting service -> AUTH
+
+Reply with the label only.
+
+Error: {error_message}

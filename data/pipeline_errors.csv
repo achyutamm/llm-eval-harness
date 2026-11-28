@@ -1,0 +1,17 @@
+id,error_message,expected
+1,HTTP 401 Unauthorized: access token expired for source API,AUTH
+2,ReadTimeout: no response from server after 30s (attempt 3/3),NETWORK
+3,KeyError: 'price' - element with class 'product-price' not found on page,SOURCE_CHANGE
+4,Validation failed: 214 rows with null 'order_date' in batch 2026-11-25,DATA_QUALITY
+5,HTTP 429 Too Many Requests: retry after 60 seconds,NETWORK
+6,"Login failed for user 'etl_service': password expired, change required before next sign-in",AUTH
+7,AccessDenied: service account 'etl-runner' lacks 'storage.objects.list' permission on folder 'raw-landing/sales/',AUTH
+8,HTTP 403 Forbidden: request to /api/v2/orders denied for client 'pipeline-prod',AUTH
+9,ConnectionResetError: [Errno 104] Connection reset by peer while downloading export.zip,NETWORK
+10,socket.gaierror: [Errno -2] Name or service not known: 'api.example-source.com',NETWORK
+11,"KeyError: column 'cust_id' not found in customers_2026-11.csv; available columns: customer_id, name, region",SOURCE_CHANGE
+12,Schema check failed: /products response no longer contains field 'items'; found 'data' instead,SOURCE_CHANGE
+13,ValueError: time data '25/11/2026' does not match format '%Y-%m-%d' in column 'order_date',SOURCE_CHANGE
+14,Duplicate key violation: 37 rows share the same 'order_id' in batch 2026-11-24,DATA_QUALITY
+15,Check failed: 12 rows with negative value in 'unit_price' (min = -49.99),DATA_QUALITY
+16,Job completed successfully: 0 records extracted from source 'daily_orders',DATA_QUALITY
